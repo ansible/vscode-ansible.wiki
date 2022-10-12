@@ -6,7 +6,7 @@ In order to be able to use containers on MacOS, you need to be sure that you ins
 ## 1. Install podman
 
 If you do not already have brew, follow instructions from [brew.sh](https://brew.sh/) as installing and configuring it is outside our scope.
-```
+```shell
 brew install podman
 ```
 
@@ -14,7 +14,7 @@ brew install podman
 
 If you already had a machine created, you should stop it and remove it as it will mostly likely not work.
 
-```
+```shell
 # if you already have an older podman machine
 podman machine stop || true
 podman machine rm || true
