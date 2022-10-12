@@ -12,9 +12,14 @@ brew install podman
 
 ## 2. Create a podman machine with special options
 
-If you already had a machine created, you should remove it as it will mostly likely not work.
+If you already had a machine created, you should stop it and remove it as it will mostly likely not work.
 
 ```
+# if you already have an older podman machine
+podman machine stop || true
+podman machine rm || true
+
+# create a new VM with custom settings
 podman machine init --cpus=4 --memory=4096 -v $HOME:$HOME -v /private/tmp:/private/tmp -v /var/folders/:/var/folders/
 ```
 
