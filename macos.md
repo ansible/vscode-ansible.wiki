@@ -27,7 +27,7 @@ podman machine init --cpus=4 --memory=4096 -v $HOME:$HOME -v /private/tmp:/priva
 * Feel free to tune the `cpus` and `memory` to your system needs, likely 2 cpu and 2048 should also be enough
 * The 3 volume mounts are critical, as `ansible-runner` needs all of these in order to start execution environments
 
-## 3. Alter podman machine configuration to use correct mount type
+## 3. Correct podman machine mount types
 
 Due a [known bug with podman](https://github.com/containers/podman/discussions/16102#discussioncomment-3839390) you need to edit the VM configuration to change `security_type` of the volume mounts to `none`.
 
