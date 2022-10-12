@@ -2,8 +2,38 @@
 
 In order to be able to use containers on MacOS, you need to be sure that you installed podman correctly, as the default options will not grant you a podman that can mount volumes, something that we rely on.
 
-1. Install podman using brew `brew install podman`
-2. Create a podman machine with special options `podman machine init --now --cpus=4 --memory=4096 -v $HOME:$HOME`, the volume mount there is critical as without it, podman will not be able to perform volume mounts.
+
+## 1. Install podman
+
+If you do not already have brew, follow instructions from [brew.sh](https://brew.sh/) as installing and configuring it is outside our scope.
+```
+brew install podman
+```
+
+## 2. Create a podman machine with special options
+
+If you already had a machine created, you should remove it as it will mostly likely not work.
+
+```
+podman machine init --cpus=4 --memory=4096 -v $HOME:$HOME -v /private/tmp:/private/tmp -v /var/folders/:/var/folders/
+```
+
+* Feel free to tune the `cpus` and `memory` to your system needs, likely 2 cpu and 2048 should also be enough
+* The 3 volume mounts are critical, as `ansible-runner` needs all of these in order to start execution environments
+
+## 3. Alter podman machine configuration to use correct mount type
+
+Due a [known bug with podman](https://github.com/containers/podman/discussions/16102#discussioncomment-3839390) you need to edit the VM configuration to change `security_type` of the volume mounts to `none`.
+
+```shell
+sed -i '' 's/security_model=mapped-xattr/security_model=none/' $(podman machine inspect | jq --raw-output .[0].ConfigPath.Path)
+```
+
+## 4. Start podman machine
+
+```shell
+podman machine start
+```
 
 ## Things to remember
 
