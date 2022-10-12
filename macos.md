@@ -5,9 +5,10 @@ In order to be able to use containers on MacOS, you need to be sure that you ins
 
 ## 1. Install podman
 
-If you do not already have brew, follow instructions from [brew.sh](https://brew.sh/) as installing and configuring it is outside our scope.
+If you do not already have brew, follow instructions from [brew.sh](https://brew.sh/) as installing and configuring it is outside our scope. We also install `jq` as we later need it to ease the editing of the VM configuration.
+
 ```shell
-brew install podman
+brew install podman jq
 ```
 
 ## 2. Create a podman machine with special options
