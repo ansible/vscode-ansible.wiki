@@ -32,7 +32,7 @@ podman machine init --cpus=4 --memory=4096 -v $HOME:$HOME -v /private/tmp:/priva
 Due a [known bug with podman](https://github.com/containers/podman/discussions/16102#discussioncomment-3839390) you need to edit the VM configuration to change `security_type` of the volume mounts to `none`.
 
 ```shell
-sed -i '' 's/security_model=mapped-xattr/security_model=none/' $(podman machine inspect | jq --raw-output .[0].ConfigPath.Path)
+sed -i '' 's/security_model=mapped-xattr/security_model=none/' $(podman machine inspect | jq --raw-output '.[0].ConfigPath.Path')
 ```
 
 ## 4. Start podman machine
