@@ -49,7 +49,7 @@ podman machine start
 ## How to test that podman supports volume mounts
 
 ```bash
-podman run -v $HOME:/root -it bash bash -c 'test -f /root/.DS_Store && echo "Mounts working" || echo "Mounts not working"'
+podman run -it bash bash -c 'test -f /root/.DS_Store && echo "Mounts working" || { echo "Mounts not working"; exit 1; }'
 ```
 
 If mounts are not working, you will have to recreate your podman machine (VM) with the correct mount options. First remove it using `podman machine rm` and after this go to step 2.
